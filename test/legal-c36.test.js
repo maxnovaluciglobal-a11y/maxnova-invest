@@ -73,6 +73,6 @@ describe('resumen legal dentro de la app', () => {
   });
   it('remite a las versiones vigentes', () => {
     expect(modal).toContain('versión 2.2, vigente desde ');
-    expect(modal).toContain('versión 2.7, vigente desde ');
+    expect(modal).toContain('versión 2.8, vigente desde ');
   });
 });

@@ -17,6 +17,12 @@ const SKIP = new Set([".git", ".vercel", "node_modules", "test", "tools", "supab
 
 export const leer = () => JSON.parse(readFileSync(JSON_PATH, "utf8")).fecha;
 
+// Privacidad con vigencia propia desde el 11-dic-2026 (Ley 21.855): cambió sin que cambiaran
+// los términos. Sus spans usan data-vigencia-privacidad y la clave "privacidad" del JSON
+// (si falta, vale "fecha"). Se fija con `node tools/set-vigencia.mjs --privacidad AAAA-MM-DD`.
+export const SPAN_PRIVACIDAD = /<span data-vigencia-privacidad="([^"]*)">([^<]*)<\/span>/g;
+export const leerPrivacidad = () => { const j = JSON.parse(readFileSync(JSON_PATH, "utf8")); return j.privacidad ?? j.fecha; };
+
 export function formatear(fecha) {
   if (!fecha) return "FECHA-DEL-DESPLIEGUE";
   const [y, m, d] = fecha.split("-").map(Number);
@@ -24,6 +30,7 @@ export function formatear(fecha) {
 }
 
 export const spanEsperado = (fecha) => `<span data-vigencia="${fecha || "pendiente"}">${formatear(fecha)}</span>`;
+export const spanPrivacidadEsperado = (fecha) => `<span data-vigencia-privacidad="${fecha || "pendiente"}">${formatear(fecha)}</span>`;
 
 export function esFechaValida(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return false;

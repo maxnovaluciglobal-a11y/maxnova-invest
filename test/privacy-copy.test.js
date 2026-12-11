@@ -39,13 +39,14 @@ describe('privacy.html · analítica con PostHog', () => {
     expect(p).toMatch(/reclamo ante la autoridad de protección de datos de tu país/);
   });
   it('tiene fecha de actualización de hoy', () => {
-    expect(p).toMatch(/Vigente desde: (FECHA-DEL-DESPLIEGUE|\d{1,2} de \S+ de 20\d\d) · Versión 2\.7/);
+    expect(p).toMatch(/Vigente desde: (FECHA-DEL-DESPLIEGUE|\d{1,2} de \S+ de 20\d\d) · Versión 2\.8/);
   });
 });
 
 describe('privacy.html · Chile, Brasil y proveedores (LEG-5, LEG-13, C-36)', () => {
-  it('Chile: no da por cierta la fecha, y no afirma garantías que no existen', () => {
-    expect(p).toMatch(/boletín 18\.623-07/);
+  it('Chile: cita la Ley 21.855 (vigencia 15-oct-2027), y no afirma garantías que no existen', () => {
+    expect(p).toMatch(/Ley 21\.855 \(Diario Oficial, 23 de noviembre de 2026\) fijó su entrada en vigencia para el 15 de octubre de 2027/);
+    expect(p).not.toMatch(/18\.623-07|tramita un proyecto/);
     expect(p).toMatch(/no hemos firmado cláusulas aprobadas por la Agencia/);
     expect(p).toMatch(/2 días hábiles/);
     expect(p).toMatch(/30 días hábiles para reclamar/);
