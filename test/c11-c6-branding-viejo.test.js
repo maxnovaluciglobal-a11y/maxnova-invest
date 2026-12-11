@@ -14,7 +14,7 @@ describe("C11: 404 con marca y favicon.ico", () => {
     const s = read("404.html");
     expect(s).toMatch(/<title>Página no encontrada — moyiq · Inversiones<\/title>/);
     expect(s).toContain('<meta name="robots" content="noindex"/>');
-    expect(s).toContain('href="/tokens-v3.css?v=1"');
+    expect(s).toMatch(/href="\/tokens-v3\.css\?v=\d+"/);
     expect(s).toContain('href="/fonts.css"');
     expect(s).toContain('<use href="#moyiq"/>');
     expect(s).toMatch(/href="\/"/);

@@ -42,6 +42,7 @@
      En oscuro baja a #7A21FF 2,88:1 sobre morado/grafito (falla 1.4.11): se aclara a 400-acción. */
   --violet-500: #7A21FF;
   --violet-400: #9A5CFF;   /* derivado (revisión A1.5): blanco encima 3,93; sobre #2A2C31 3,56 */
+  --violet-600: #6A12EE;   /* derivado: hover del botón principal en claro */
 
   /* Grises fríos (manual 3.4). 900 = Grafito. */
   --gray-0:   #FFFFFF;
@@ -69,19 +70,23 @@
   --red-400:   #F07A7E;   /* exceso en oscuro: barra, punto, fondo de borrar (catálogo) */
   --red-500:   #E5484D;   /* punto/barra de exceso sobre claro (3,51 sobre morado 50) */
   --red-700:   #C2272D;   /* texto de exceso sobre claro (5,80); fondo sólido con blanco encima */
-  --amber-500: #F5A524;   /* punto; aviso en oscuro */
-  --amber-600: #B07414;   /* derivado: barra de aviso sobre claro (3,52 sobre morado 50) */
-  --amber-700: #9A5B00;   /* texto de aviso sobre claro (5,43) */
+  /* Ámbar dorado (Walter, 30-nov-2026, opción C): barra brillante y texto ámbar
+     profundo; el ocre anterior quedó solo en --cat-4 (#B07414). */
+  --amber-300: #FCD34D;   /* texto de aviso en oscuro */
+  --amber-400: #FBBF24;   /* barra de aviso en oscuro */
+  --amber-500: #F5A524;   /* barra y punto de aviso sobre claro */
+  --amber-600: #B07414;   /* tono categórico de gráficos (--cat-4) */
+  --amber-700: #B45309;   /* texto de aviso sobre claro */
   --teal-600:  #0E8C8C;   /* 7.º tono categórico (fuera de la escala; v3 cat-7) */
   --teal-400:  #2BB3B3;
   /* Tintes de dato (claro ≈ funcional al 8–10 % sobre blanco; oscuro, sobre grafito),
      calibrados para que el gris secundario siga en ≥ 4,5 encima. */
   --green-tint:      #E9F8F2;
   --red-tint:        #FDF0F0;
-  --amber-tint:      #FEF6E9;
+  --amber-tint:      #FFF7E0;
   --green-tint-dark: #243A35;
   --red-tint-dark:   #3F2C30;
-  --amber-tint-dark: #403829;
+  --amber-tint-dark: #40361C;
 
   /* Paradas de los degradados (manual 3.2). Se nombran sueltas para que
      contrast.test.js pueda medir cada punto. */
@@ -152,8 +157,11 @@
   --text-on-accent: var(--gray-900);   /* sobre lima 13,13 */
 
   /* Marca */
-  --color-brand:         var(--purple-700);  /* acción principal (blanco encima 12,05) */
-  --color-brand-hover:   var(--purple-800);
+  /* Un solo color de acción (Walter, 30-nov-2026, opción B): el botón principal
+     usa el mismo violeta del "+" (blanco encima 6,02). Enlaces y "dónde estás"
+     siguen en morado de marca (--color-brand-text). */
+  --color-brand:         var(--violet-500);
+  --color-brand-hover:   var(--violet-600);
   --color-brand-text:    var(--purple-700);  /* enlaces, "dónde estás" */
   --color-brand-subtle:  var(--purple-50);
   --color-brand-muted:   var(--purple-100);
@@ -173,7 +181,7 @@
   --color-over-bg:     var(--red-tint);
   --color-over-solid:  var(--red-700);       /* fondo con blanco encima (deslizar para borrar) */
   --color-on-over:     var(--gray-0);
-  --color-warn:        var(--amber-600);
+  --color-warn:        var(--amber-500);
   --color-warn-text:   var(--amber-700);
   --color-warn-bg:     var(--amber-tint);
 
@@ -222,12 +230,13 @@
   --text-subtle:    var(--gray-300);
   --text-secondary: var(--gray-400);
   --text-disabled:  var(--gray-600);
-  --text-on-brand:  var(--gray-900);
+  --text-on-brand:  var(--gray-0);
   --text-on-accent: var(--gray-900);
 
-  /* Acento del oscuro: morado 300 (catálogo §2). Botón en morado 300 con texto grafito. */
-  --color-brand:         var(--purple-300);
-  --color-brand-hover:   var(--purple-200);
+  /* Botón principal en el mismo violeta de acción que en claro, con texto blanco
+     (opción B, 30-nov-2026; antes morado 300 con texto grafito, que parecía apagado). */
+  --color-brand:         var(--violet-500);
+  --color-brand-hover:   var(--violet-400);
   --color-brand-text:    var(--purple-200);  /* 8,10 sobre #2A2C31; 5,48 sobre el chip elegido */
   --color-brand-subtle:  rgb(168 151 218 / .12);
   --color-brand-muted:   rgb(168 151 218 / .22);
@@ -246,8 +255,8 @@
   --color-over-bg:     var(--red-tint-dark);
   --color-over-solid:  var(--red-400);
   --color-on-over:     var(--gray-900);
-  --color-warn:        var(--amber-500);
-  --color-warn-text:   var(--amber-500);
+  --color-warn:        var(--amber-400);
+  --color-warn-text:   var(--amber-300);
   --color-warn-bg:     var(--amber-tint-dark);
 
   --chart-income:  var(--green-500);
@@ -310,7 +319,8 @@
   --t-callout:     1rem;      --t-callout-lh:     1.3125rem;  /* 16/21 400 · campos (16 evita el zoom de iOS) */
   --t-subhead:     .9375rem;  --t-subhead-lh:     1.25rem;    /* 15/20 400 · secundario de fila, descripciones */
   --t-footnote:    .8125rem;  --t-footnote-lh:    1.125rem;   /* 13/18 400 · fechas, notas, ayudas (piso) */
-  --t-caption:     .6875rem;  --t-caption-lh:     .8125rem;   /* 11/13 500 · solo pestañas, insignias, ejes */
+  --t-caption:     .75rem;    --t-caption-lh:     1rem;       /* 12/16 500 · pestañas, insignias, ejes. Era 11: la revisión de
+                                                              geometría del 26-nov-2026 pide 12 como piso de lectura */
   --t-hero:        3.5rem;    --t-hero-lh:        3.5rem;     /* 56/56 600 · cifra del Inicio */
   --fw-bold: 700;
 }
@@ -366,6 +376,11 @@
 
   /* Hoja inferior */
   --sheet-radius: var(--radius-xl);
+  /* Material de vidrio de las hojas (24-nov-2026). En claro la hoja sigue
+     sólida: sobre el lavanda de la superficie el texto secundario queda justo
+     en 4,5:1 y cualquier transparencia lo baja (contrast.test.js §4). */
+  --sheet-bg: var(--color-surface);
+  --sheet-blur: none;
 
   /* Medidor */
   --meter-track: var(--color-brand-muted); --meter-fill: var(--color-brand);
@@ -375,6 +390,10 @@
 }
 [data-theme="dark"] {
   --logo-fg: var(--gray-0);
+  /* Medidor en oscuro (M2, ronda 3): el violeta de marca daba 1,60:1 contra el
+     riel (relleno pulsado sobre la tarjeta). El lavanda 300 da 3,71 y es de la
+     misma familia; el botón y el "+" no cambian (contrast.test.js §2). */
+  --meter-fill: var(--purple-300);
   --action-shadow: 0 10px 22px -10px rgb(0 0 0 / .6);
   --tabbar-fg-active: var(--purple-200);   /* etiqueta activa: 8,10 sobre #2A2C31 */
   --tabbar-label-active: var(--purple-200);
@@ -386,6 +405,25 @@
   --tabbar-shadow: 0 12px 32px -6px rgb(0 0 0 / .55), 0 2px 6px rgb(0 0 0 / .3);
   --tabbar-active-bg: rgb(168 151 218 / .20);
   --card-shadow: none;
+  /* Hojas de vidrio en oscuro: al 94 % el texto tenue sigue ≥ 4,5:1 con
+     negro o blanco detrás (contrast.test.js §4). */
+  --sheet-bg: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  --sheet-blur: saturate(1.6) blur(28px);
+}
+
+/* Transparencias apagadas (Ajustes › Apariencia, public/theme-boot.js), el
+   sistema con "Reducir transparencia" o un navegador sin backdrop-filter:
+   fondos sólidos en la barra de pestañas y en las hojas. html[...] gana a
+   [data-theme="dark"] por especificidad. */
+html[data-glass="off"] {
+  --tabbar-bg: var(--color-surface-raised); --tabbar-blur: none;
+  --sheet-bg: var(--color-surface); --sheet-blur: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme] { --tabbar-bg: var(--color-surface-raised); --tabbar-blur: none; --sheet-bg: var(--color-surface); --sheet-blur: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme] { --tabbar-bg: var(--color-surface-raised); --sheet-bg: var(--color-surface); }
 }
 
 /* ═════════════ COMPATIBILIDAD (Entrega 1 → se retira en la Entrega 2) ═════════════

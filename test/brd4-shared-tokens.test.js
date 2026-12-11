@@ -12,7 +12,7 @@
 // Para resincronizar cuando cambie la app:
 //   { head -n 5 tokens-v3.css; cat ../financeos-app/src/styles/tokens.css; } > t && mv t tokens-v3.css
 //   tail -n +6 tokens-v3.css | shasum -a 256      → pegar el resultado en APP_TOKENS_SHA256
-// y subir ?v=N en el <link> de las 9 páginas y CACHE en sw.js (el SW sirve el CSS con caché primero).
+// y subir ?v=N en el <link> de las páginas (sw.js ya no cachea: es un kill switch desde el 23-nov-2026).
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -24,7 +24,7 @@ const PAGES = ["app/index.html", "index.html", "faq.html", "estado-mercado.html"
 const TOKENS = read("tokens-v3.css");
 const HEADER_LINES = 5;
 const BODY = TOKENS.split("\n").slice(HEADER_LINES).join("\n");
-const APP_TOKENS_SHA256 = "68c4ecbd5a27a408538b686affce62bff845cd41d13e3badcd6e06c147e274d4";
+const APP_TOKENS_SHA256 = "870eb519d5fe01c8439f2789e8d359a920520bc3627a1b48b2d6919e85f96737";
 const APP_TOKENS = fileURLToPath(new URL("../../financeos-app/src/styles/tokens.css", import.meta.url));
 
 const TOKEN_DEF = /(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6})\b/g;
