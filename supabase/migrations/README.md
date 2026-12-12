@@ -41,7 +41,16 @@ idempotente y se aplica así (lo usado el 19-oct-2026 con `20261019102000`):
 3. Aplicar: `supabase db query --linked --project-ref nelwgbcddwiaimzbcuas -f <archivo>`.
 4. Verificar con `SELECT` (`pg_class`, `pg_policies`, `information_schema`, `has_*_privilege`).
 
-Estado de los archivos de esta carpeta (ninguno figura en `supabase_migrations.schema_migrations`):
+**Historial registrado (INV-N4, 12-dic-2026):** las 8 versiones de esta carpeta se anotaron en
+`supabase_migrations.schema_migrations` con `supabase migration repair --status applied` (solo escribe en el historial;
+no ejecuta SQL), después de comprobar en producción que cada una ya estaba aplicada. Con eso el remoto ya no las ve
+como pendientes. Al ser compartido, `supabase migration list --linked` muestra en financeos-app estas 8 versiones como
+"solo remotas", y acá muestra las de financeos-app igual: es lo esperado. `supabase db push` sigue prohibido en los dos
+repos. Migración nueva de este repo: aplicarla con `db query --linked -f` (pasos de arriba) y registrarla con
+`supabase migration repair --status applied <versión> --linked --project-ref nelwgbcddwiaimzbcuas`, con un timestamp
+que no choque con los de financeos-app.
+
+Estado de los archivos de esta carpeta (todos aplicados y registrados en el historial desde el 12-dic-2026):
 
 - `20260615141400`, `20260719193300`, `20260911204000`: históricas, aplicadas a mano entre junio y
   septiembre (ver arriba).
@@ -55,6 +64,6 @@ Estado de los archivos de esta carpeta (ninguno figura en `supabase_migrations.s
 - `20261019160000_portfolio_holdings_fx_at_cost.sql`: FIN-12, aplicada el 19-oct-2026 con `supabase db query --linked -f`
   (dry run previo). Columna `portfolio_holdings.fx_at_cost` (moneda por 1 USD al comprar, null = desconocido),
   check > 0 y `grant update (fx_at_cost)` a `authenticated` (en esta tabla el UPDATE se otorga por columna).
-- `20261031120000_invest_operations.sql`: libro de operaciones (efectivo, total aportado, DRIP, bonos). **Sin aplicar.**
+- `20261031120000_invest_operations.sql`: libro de operaciones (efectivo, total aportado, DRIP, bonos). Aplicada (verificado el 12-dic-2026: tabla con RLS y 4 políticas, y en `acl-esperada.json`).
   Tabla nueva con RLS por cuenta y grants explícitos; hasta aplicarla la app guarda solo en el navegador. Después de
   aplicarla, sumar `public.invest_operations` a `financeos-app/supabase/tests/acl-esperada.json`.

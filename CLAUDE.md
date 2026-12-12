@@ -317,8 +317,11 @@ repo está reescrito/squasheado y no sirve para esto):
 
 No se portó ningún runner de aplicación de migraciones. **No usar `supabase db push`**: el
 historial remoto (`supabase_migrations.schema_migrations`) es compartido con `financeos-app`
-y no registra las migraciones de este repo, así que `db push` intentaría correr las locales
-que el remoto no conoce (incluidas las viejas, como `validate_license`). Flujo vigente:
+y `db push` lo trata como propio (vería las de financeos-app como desconocidas). Desde el 12-dic-2026
+(INV-N4) las 8 migraciones de este repo están registradas en ese historial con `migration repair`, así
+que ya no aparecen como pendientes; igual, nunca `db push`. Flujo vigente (registrar cada migración nueva
+con `supabase migration repair --status applied <versión> --linked --project-ref nelwgbcddwiaimzbcuas`
+después de aplicarla):
 1. Escribir el `.sql` aditivo e idempotente en `supabase/migrations/`.
 2. Probarlo en un Postgres local o en un contenedor (imagen de Supabase + PostgREST) con
    los casos de RLS y los grants, incluido el pedido real de `supabase-js` (ver C-10).
